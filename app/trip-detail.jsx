@@ -1,12 +1,12 @@
 "use client"
 
-import { View, Text, StyleSheet, ActivityIndicator, TouchableOpacity, ScrollView } from "react-native"
-import MapView, { Marker, Polyline } from "react-native-maps"
-import { useRoute, useNavigation } from "@react-navigation/native"
-import { useEffect, useState, useRef } from "react"
 import { Ionicons } from "@expo/vector-icons"
-import { apiClient } from "../utils/api"
+import { useNavigation, useRoute } from "@react-navigation/native"
+import { useEffect, useRef, useState } from "react"
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native"
+import MapView, { Marker, Polyline } from "react-native-maps"
 import { SafeScreen } from "../components/safe-screen"
+import { apiClient } from "../utils/api"
 
 export default function TripDetail() {
   const route = useRoute()
@@ -86,7 +86,7 @@ export default function TripDetail() {
     ? (Number(trip.distance) / (trip.duration_minutes / 60)).toFixed(1) 
     : "0.0"
 
-  // Mock Money Calculation (replace with real logic if available)
+  // Mock Money Calculation ( ₱10 per km avoided driving )
   const moneySaved = (Number(trip?.distance || 0) * 10).toFixed(2)
 
   if (!trip) {
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F5F7FA",
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
-    marginTop: -25, // Overlap the map slightly
+    marginTop: -25, 
     paddingTop: 30,
     paddingHorizontal: 20,
   },

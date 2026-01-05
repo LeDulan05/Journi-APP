@@ -1,12 +1,12 @@
 "use client"
 
-import { useSignIn, useClerk } from "@clerk/clerk-expo" 
-import { Link, useRouter } from "expo-router"
-import { Text, TextInput, TouchableOpacity, View, StyleSheet, ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView } from "react-native"
-import React from "react"
+import { useClerk, useSignIn } from "@clerk/clerk-expo"
 import { Ionicons } from "@expo/vector-icons"
+import { Link, useRouter } from "expo-router"
+import React from "react"
+import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native"
+import { apiClient } from "../../utils/api"
 import { storageManager } from "../../utils/storage"
-import { apiClient } from "../../utils/api" 
 
 export default function Page() {
   const { signIn, setActive, isLoaded } = useSignIn()
@@ -55,7 +55,6 @@ export default function Page() {
   }
 
   return (
-    // FIX 1: Outer View acts as the permanent colored canvas
     <View style={styles.mainWrapper}>
         <KeyboardAvoidingView 
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -64,7 +63,6 @@ export default function Page() {
         <ScrollView 
             contentContainerStyle={styles.scrollContainer} 
             keyboardShouldPersistTaps="handled"
-            // FIX 2: Ensure ScrollView matches background
             style={{ backgroundColor: "#415E65" }}
         >
             <View style={styles.container}>
@@ -120,10 +118,9 @@ export default function Page() {
 }
 
 const styles = StyleSheet.create({
-  // New Main Wrapper style
   mainWrapper: {
     flex: 1,
-    backgroundColor: "#415E65", // Ensures the background is ALWAYS this color
+    backgroundColor: "#415E65",
   },
   scrollContainer: {
     flexGrow: 1,
@@ -143,7 +140,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   logoImage: {
-    width: 200, // Kept as requested
+    width: 200, 
     height: 200,
   },
   errorText: {

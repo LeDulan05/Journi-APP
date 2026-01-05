@@ -1,27 +1,26 @@
 "use client"
 
+import { Ionicons } from "@expo/vector-icons"
+import { useFocusEffect, useNavigation } from "@react-navigation/native"
+import { LinearGradient } from "expo-linear-gradient"
+import * as Location from "expo-location"
+import { Link } from "expo-router"
+import { useCallback, useEffect, useRef, useState } from "react"
 import {
-  View,
+  Animated,
+  Dimensions,
+  Image,
+  PanResponder,
+  ScrollView,
+  StyleSheet,
   Text,
   TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-  Image,
-  Animated,
-  PanResponder,
-  Dimensions,
+  View,
 } from "react-native"
 import MapView from "react-native-maps"
-import { useNavigation } from "@react-navigation/native"
-import { LinearGradient } from "expo-linear-gradient"
-import { Ionicons } from "@expo/vector-icons"
-import { useState, useRef, useEffect, useCallback } from "react"
-import * as Location from "expo-location"
 import { SafeScreen } from "../components/safe-screen"
 import { apiClient } from "../utils/api"
-import { storageManager } from "../utils/storage" // <--- Import this
-import { useFocusEffect } from "@react-navigation/native"
-import { Link } from "expo-router"
+import { storageManager } from "../utils/storage"
 
 const SCREEN_HEIGHT = Dimensions.get("window").height
 const SHEET_MAX_HEIGHT = SCREEN_HEIGHT * 0.45
@@ -33,7 +32,6 @@ export default function Dashboard() {
   const [location, setLocation] = useState(null)
   const [recentTrips, setRecentTrips] = useState([])
   const [statsData, setStatsData] = useState({ co2: 0, greenScore: 80 })
-  // We don't need 'user' from useAuth here anymore for fetching data
   
   const translateY = useRef(new Animated.Value(SHEET_MAX_HEIGHT - SHEET_MIN_HEIGHT)).current
 

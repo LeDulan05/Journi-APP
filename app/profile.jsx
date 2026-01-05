@@ -1,12 +1,12 @@
 "use client"
 
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator, Image, TextInput, Alert } from "react-native"
-import { Ionicons } from "@expo/vector-icons"
-import { useState, useEffect } from "react"
 import { useClerk } from "@clerk/clerk-expo"
+import { Ionicons } from "@expo/vector-icons"
 import { useNavigation } from "@react-navigation/native"
-import * as Linking from "expo-linking"
 import { LinearGradient } from "expo-linear-gradient"
+import * as Linking from "expo-linking"
+import { useEffect, useState } from "react"
+import { ActivityIndicator, Alert, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native"
 
 import { SafeScreen } from "../components/safe-screen"
 import { apiClient } from "../utils/api"
@@ -21,12 +21,11 @@ export default function Profile() {
   const [saving, setSaving] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
 
-  // Data State
+  // --- USER DATA ---
   const [userId, setUserId] = useState(null)
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
-  // We don't need 'avatar' state anymore since we are using Hello Kitty
-  // const [avatar, setAvatar] = useState("https://i.pravatar.cc/150?img=11")
+
 
   // --- MOCK DATA ---
   const streaks = {
@@ -41,7 +40,7 @@ export default function Profile() {
     { id: 4, name: "Saver", icon: "wallet", color: "#82BCCC" },
   ]
 
-  // --- 1. LOAD DATA ---
+  // --- LOAD DATA ---
   useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -71,7 +70,7 @@ export default function Profile() {
     fetchProfile()
   }, [])
 
-  // --- 2. UPDATE BACKEND ---
+  // --- UPDATE BACKEND ---
   const handleSave = async () => {
     if (!name.trim()) {
         Alert.alert("Error", "Name cannot be empty")
@@ -96,7 +95,7 @@ export default function Profile() {
     }
   }
 
-  // --- 3. LOGOUT ---
+  // --- LOGOUT ---
   const handleLogout = async () => {
     Alert.alert("Log Out", "Are you sure?", [
         { text: "Cancel", style: "cancel" },

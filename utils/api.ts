@@ -106,7 +106,7 @@ export const apiClient = {
     } catch (error) {
       // Log the full error object so we can see it in the console
       console.error("[v0] CRITICAL Error fetching trips:", error)
-      // We return [] so the UI doesn't crash, but check your logs!
+      // We return [] so the UI doesn't crash
       return []
     }
   },

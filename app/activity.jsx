@@ -1,10 +1,10 @@
 "use client"
 
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator, Image } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
-import { useState, useCallback } from "react"
-import { useNavigation, useFocusEffect } from "@react-navigation/native"
+import { useFocusEffect, useNavigation } from "@react-navigation/native"
 import { LinearGradient } from "expo-linear-gradient"
+import { useCallback, useState } from "react"
+import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native"
 import { SafeScreen } from "../components/safe-screen"
 import { apiClient } from "../utils/api"
 import { storageManager } from "../utils/storage"
@@ -181,16 +181,16 @@ const styles = StyleSheet.create({
     height: 90,
     zIndex: 10,
     elevation: 10,
-    flexDirection: 'row', // Align items horizontally
+    flexDirection: 'row', 
     alignItems: 'center',
-    justifyContent: 'space-between', // Space out Menu, Title, Placeholder
+    justifyContent: 'space-between', 
   },
   topGradient: {
     ...StyleSheet.absoluteFillObject,
   },
   menuBtn: {
     marginLeft: 16,
-    marginTop: 20, // Push down for status bar
+    marginTop: 20, 
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   // --- CONTENT STYLES ---
   content: {
     flex: 1,
-    marginTop: 100, // Push content below header
+    marginTop: 100, 
     paddingHorizontal: 16,
   },
 

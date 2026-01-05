@@ -1,10 +1,10 @@
 "use client"
 
-import * as React from "react"
-import { Text, TextInput, TouchableOpacity, View, StyleSheet, ScrollView, ActivityIndicator, Image, KeyboardAvoidingView, Platform } from "react-native"
 import { useSignUp } from "@clerk/clerk-expo"
-import { Link, useRouter } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
+import { Link, useRouter } from "expo-router"
+import * as React from "react"
+import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native"
 import { apiClient } from "../../utils/api"
 import { storageManager } from "../../utils/storage"
 
@@ -115,7 +115,6 @@ export default function SignUpScreen() {
 
   if (pendingVerification) {
     return (
-      // FIX 1: Wrap Verification screen too
       <View style={[styles.mainWrapper, { justifyContent: 'center', alignItems: 'center' }]}>
         <View style={styles.container}>
             <View style={styles.logoContainer}>
@@ -150,7 +149,6 @@ export default function SignUpScreen() {
   }
 
   return (
-    // FIX 2: Outer View acts as the permanent colored canvas
     <View style={styles.mainWrapper}>
         <KeyboardAvoidingView 
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -160,7 +158,6 @@ export default function SignUpScreen() {
             <View style={styles.container}>
             
             <View style={styles.logoContainer}>
-                {/* Reduced Logo Size */}
                 <Image source={require("../../assets/iconNameTag.png")} style={styles.logoImage} resizeMode="contain" />
             </View>
 
@@ -244,10 +241,9 @@ function RequirementItem({ text, met }) {
 }
 
 const styles = StyleSheet.create({
-  // New Main Wrapper style
   mainWrapper: {
     flex: 1,
-    backgroundColor: "#415E65", // Ensures the background is ALWAYS this color
+    backgroundColor: "#415E65",
   },
   scrollContainer: {
     flexGrow: 1,

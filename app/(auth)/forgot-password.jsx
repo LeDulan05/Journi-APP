@@ -1,10 +1,10 @@
 "use client"
 
-import * as React from "react"
-import { Text, TextInput, TouchableOpacity, View, StyleSheet, ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView } from "react-native"
-import { useSignIn } from "@clerk/clerk-expo" // Updated to useSignIn hook
-import { useRouter } from "expo-router"
+import { useSignIn } from "@clerk/clerk-expo"
 import { Ionicons } from "@expo/vector-icons"
+import { useRouter } from "expo-router"
+import * as React from "react"
+import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native"
 
 export default function ForgotPasswordScreen() {
   const { signIn, setActive, isLoaded } = useSignIn()
@@ -73,7 +73,7 @@ export default function ForgotPasswordScreen() {
       if (result.status === "complete") {
         // Log the user in immediately after reset
         await setActive({ session: result.createdSessionId })
-        router.replace("/") // Go to Dashboard
+        router.replace("/") //Homescreen
       } else {
         console.log(result)
       }
@@ -86,7 +86,6 @@ export default function ForgotPasswordScreen() {
   }
 
   return (
-    // FIX 1: Main Wrapper for background color
     <View style={styles.mainWrapper}>
         <KeyboardAvoidingView 
             behavior={Platform.OS === "ios" ? "padding" : "height"}

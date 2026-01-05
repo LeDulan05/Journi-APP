@@ -1,12 +1,12 @@
 "use client"
-import { Drawer } from "expo-router/drawer"
-import { Stack } from "expo-router"
-import { ClerkProvider, useAuth, useClerk } from "@clerk/clerk-expo" // <--- Import useClerk
-import * as SecureStore from "expo-secure-store"
-import { DrawerContentScrollView, DrawerItemList, DrawerItem } from "@react-navigation/drawer"
+import { ClerkProvider, useAuth, useClerk } from "@clerk/clerk-expo"
 import { Ionicons } from "@expo/vector-icons"
+import { DrawerContentScrollView, DrawerItem, DrawerItemList } from "@react-navigation/drawer"
+import * as Linking from "expo-linking"
+import { Stack } from "expo-router"
+import { Drawer } from "expo-router/drawer"
+import * as SecureStore from "expo-secure-store"
 import { View } from "react-native"
-import * as Linking from "expo-linking" // <--- Import Linking
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY
 
